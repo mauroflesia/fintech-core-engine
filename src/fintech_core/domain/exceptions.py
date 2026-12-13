@@ -16,3 +16,7 @@ class FraudAlertException(FintechCoreError):
 
 class InvalidTransactionError(FintechCoreError):
     pass
+
+
+class InvalidAccountError(FintechCoreError):
+    pass
