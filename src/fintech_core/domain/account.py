@@ -4,6 +4,7 @@ from decimal import Decimal
 from fintech_core.domain.enums import AccountStatus, AccountType
 from fintech_core.domain.exceptions import (
     AccountBlockedError,
+    InsufficientFundsError,
     InvalidAccountError,
     InvalidTransactionError,
 )
@@ -68,3 +69,26 @@ class Account:
 
         if not isinstance(amount, Decimal) or amount <= Decimal("0"):
             raise InvalidTransactionError("El monto debe ser un número mayor a 0.")
+
+    def deposit(self, amount: Decimal) -> None:
+        self._validate_operation(amount)
+        self._balance += amount
+
+    def withdraw(self, amount: Decimal) -> None:
+        self._validate_operation(amount)
+        if amount > self._balance:
+            raise InsufficientFundsError("No hay saldo suficiente.")
+
+        self._balance -= amount
+
+    def block(self) -> None:
+        self._status = AccountStatus.BLOCKED
+
+    def flag(self) -> None:
+        self._status = AccountStatus.FLAGGED
+
+    def activate(self) -> None:
+        self._status = AccountStatus.ACTIVE
+
+    def record_transaction(self, transaction: Transaction) -> None:
+        self._transactions.append(transaction)
