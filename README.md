@@ -1,5 +1,6 @@
 # Fintech Core Engine & Real-Time Fraud Detection
 
+![CI](https://github.com/mauroflesia/fintech-core-engine/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Type Checked](https://img.shields.io/badge/Mypy-Strict_100%25-blue)
 ![Code Style](https://img.shields.io/badge/Linter-Ruff-261230?logo=ruff&logoColor=D7FF64)
