@@ -3,6 +3,7 @@ from decimal import Decimal
 import pytest
 
 from fintech_core.domain.enums import AccountType, TransactionType
+from fintech_core.domain.exceptions import InvalidTransactionError
 from fintech_core.services.fees import FeeCalculator
 
 
@@ -80,3 +81,14 @@ def test_calculate_total_with_tax(
 ) -> None:
     total = fee_calculator.calculate_total(amount, account_type, transaction_type)
     assert total == expected_total
+
+
+@pytest.mark.parametrize(
+    "invalid_amount",
+    [Decimal("0.00"), Decimal("-50.00")],
+)
+def test_fee_calculator_rejects_invalid_amounts(
+    fee_calculator: FeeCalculator, invalid_amount: Decimal
+) -> None:
+    with pytest.raises(InvalidTransactionError):
+        fee_calculator.calculate_tax(invalid_amount, TransactionType.WITHDRAWAL)
